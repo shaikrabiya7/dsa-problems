@@ -62,8 +62,8 @@ Hence, the answer is the length of the subarray, 3. We can show that 3 is the ma
 
 **Language:** Java  
 **Runtime:** 16 ms (beats 33.13%)  
-**Memory:** 46.6 MB (beats 23.44%)  
-**Submitted:** 2026-12-24T20:55:42.415Z  
+**Memory:** 46.4 MB (beats 42.50%)  
+**Submitted:** 2026-12-24T20:55:53.669Z  
 
 ```java
 class Solution {
@@ -80,7 +80,7 @@ class Solution {
             
             res=Math.max(res,j-i);
            }
-           else continue;
+        //    else continue;
         }
         return res;
 
