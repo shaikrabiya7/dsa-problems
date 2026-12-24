@@ -12,7 +12,7 @@ class Solution {
             
             res=Math.max(res,j-i);
            }
-           else continue;
+        //    else continue;
         }
         return res;
 
