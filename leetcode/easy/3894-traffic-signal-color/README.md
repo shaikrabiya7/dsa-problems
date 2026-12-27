@@ -47,15 +47,18 @@ Since `timer = 5`, it does not satisfy any of the given conditions, the answer i
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.6 MB  
-**Submitted:** 2026-12-27T12:44:11.694Z  
+**Runtime:** 1 ms (beats 100.00%)  
+**Memory:** 42.8 MB (beats 80.52%)  
+**Submitted:** 2026-12-27T12:44:17.654Z  
 
 ```java
 class Solution {
     public String trafficSignal(int timer) {
         if(timer==0) {
             return "Green";
+        }
+        else if(timer==30) {
+            return "Orange";
         }
         else if(timer>30&& timer<=90) {
             return "Red";
