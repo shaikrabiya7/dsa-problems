@@ -64,9 +64,9 @@ All three runners have the same time, so the silver medalist's time is **$7$**
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0.11 s  
+**Runtime:** 0.10 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-28T14:57:18.902Z  
+**Submitted:** 2026-12-28T14:58:01.365Z  
 
 ```java
 import java.util.*;
@@ -84,7 +84,7 @@ class Codechef
 	 
 	 int max=0;
 	 int max1=0;
-	 System.out.println((a + b + c) - Math.max(a, Math.max(b, c)) - Math.min(a, Math.min(b, c)));
+	 System.out.println((a + b + c)-Math.max(a, Math.max(b, c))-Math.min(a,Math.min(b,c)));
 
 	}
 }
