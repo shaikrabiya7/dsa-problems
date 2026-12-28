@@ -13,7 +13,7 @@ class Codechef
 	 
 	 int max=0;
 	 int max1=0;
-	 System.out.println((a + b + c) - Math.max(a, Math.max(b, c)) - Math.min(a, Math.min(b, c)));
+	 System.out.println((a + b + c)-Math.max(a, Math.max(b, c))-Math.min(a,Math.min(b,c)));
 
 	}
 }
