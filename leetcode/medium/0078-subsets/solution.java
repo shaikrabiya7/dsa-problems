@@ -11,7 +11,7 @@ class Solution {
             nex.add(new ArrayList<>(pr));
             return;
         }
-        // choosing the elements from index 1 to n and reached its goal and at last index we have to do the backtracking so we have to remove the elements
+        // choosing the elements from index 1 to n ,adding all the elements till n , we have to do the backtracking and  remove the elements
         pr.add(nums[ind]);
         solve(ind+1,nums,n,pr,nex);
 
