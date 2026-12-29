@@ -40,8 +40,8 @@ Output: [[],[0]]
 
 **Language:** Java  
 **Runtime:** 1 ms (beats 98.85%)  
-**Memory:** 43.7 MB (beats 33.97%)  
-**Submitted:** 2026-12-29T19:04:14.865Z  
+**Memory:** 43.9 MB (beats 18.44%)  
+**Submitted:** 2026-12-29T19:10:33.516Z  
 
 ```java
 class Solution {
@@ -57,7 +57,7 @@ class Solution {
             nex.add(new ArrayList<>(pr));
             return;
         }
-        // choosing the elements from index 1 to n and reached its goal and at last index we have to do the backtracking so we have to remove the elements
+        // choosing the elements from index 1 to n ,adding all the elements till n , we have to do the backtracking and  remove the elements
         pr.add(nums[ind]);
         solve(ind+1,nums,n,pr,nex);
 
