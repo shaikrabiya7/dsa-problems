@@ -1,6 +1,6 @@
-class Solution {
-    private int maxProfit = 0;
+ import java.util.Arrays;
 
+class Solution {
     public int maxProfit(int n, int[][] edges, int[] score) {
         int[] inDegree = new int[n];
         boolean[][] adj = new boolean[n][n];
@@ -13,28 +13,37 @@ class Solution {
         }
 
         boolean[] visited = new boolean[n];
-        backtrack(n, adj, inDegree, score, visited, 1, 0);
-        return maxProfit;
+        int[] memo = new int[1 << n];
+        Arrays.fill(memo, -1);
+
+        return dfs(n, adj, inDegree, score, visited, 0, 1, memo);
     }
 
-    private void backtrack(int n, boolean[][] adj, int[] inDegree, int[] score,
-                           boolean[] visited, int pos, int currentProfit) {
+    private int dfs(int n, boolean[][] adj, int[] inDegree, int[] score,
+                    boolean[] visited, int state, int pos, int[] memo) {
         if (pos > n) {
-            maxProfit = Math.max(maxProfit, currentProfit);
-            return;
+            return 0;
         }
 
-        for (int i = 0; i < n; i++) {
-             if (!visited[i] && inDegree[i] == 0) {
-                visited[i] = true;
+        // Return cached result if we have already solved this exact set of visited nodes
+        if (memo[state] != -1) {
+            return memo[state];
+        }
 
-                 for (int next = 0; next < n; next++) {
+        int best = 0;
+        for (int i = 0; i < n; i++) {
+            if (!visited[i] && inDegree[i] == 0) {
+                visited[i] = true;
+                for (int next = 0; next < n; next++) {
                     if (adj[i][next]) {
                         inDegree[next]--;
                     }
                 }
 
-                backtrack(n, adj, inDegree, score, visited, pos + 1, currentProfit + score[i] * pos);
+                int profit = score[i] * pos + dfs(n, adj, inDegree, score, visited, state | (1 << i), pos + 1, memo);
+                best = Math.max(best, profit);
+
+                // Backtrack
                 for (int next = 0; next < n; next++) {
                     if (adj[i][next]) {
                         inDegree[next]++;
@@ -43,5 +52,7 @@ class Solution {
                 visited[i] = false;
             }
         }
+
+        return memo[state] = best;
     }
 }
