@@ -60,8 +60,8 @@ Explanation: The original array was [11,13,15,17] and it was rotated 4 times.
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43.9 MB (beats 8.04%)  
-**Submitted:** 2027-01-01T18:05:15.577Z  
+**Memory:** 43.8 MB (beats 8.04%)  
+**Submitted:** 2027-01-01T18:05:44.844Z  
 
 ```java
 class Solution {
@@ -69,7 +69,8 @@ class Solution {
         int l=0;
         int r=nums.length-1;
         while(l<r) {
-            int m=l+(r-l)/2;
+            // int m=l+(r-l)/2;
+            int m=(l+r)/2;
             if(nums[m]>nums[r]) {
                 l=m+1;
             }
