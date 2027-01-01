@@ -44,9 +44,9 @@ Output: 1
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms  
-**Memory:** 42 MB  
-**Submitted:** 2027-01-01T11:44:41.534Z  
+**Runtime:** 13 ms (beats 99.88%)  
+**Memory:** 41.9 MB (beats 6.78%)  
+**Submitted:** 2027-01-01T11:44:45.928Z  
 
 ```java
 /* The isBadVersion API is defined in the parent class VersionControl.
@@ -57,7 +57,7 @@ public class Solution extends VersionControl {
         int l=1;
         int r=n;
         while(l<r) {
-            int m=(l+r)/2;
+            int m=l+(r-l)/2;
             if(isBadVersion(m)) {
                 r=m;
             }
